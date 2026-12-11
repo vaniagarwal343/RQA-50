@@ -1,0 +1,450 @@
+{
+ "created": "2026-12-11T08:24:01.733611+00:00",
+ "seed": 20261211,
+ "dataset": {
+  "source": "https://huggingface.co/datasets/realliyifei/ResearchQA",
+  "revision": "bf8a4cfef073ecfc0275c57acf8ca960e4dc79d6",
+  "split": "test",
+  "sha256": "10838fd1c6228884392362dce0ad9a13e8b0dce796f01d61221c4ce2e989bce9"
+ },
+ "rule": {
+  "min_checkable": 4,
+  "main_total": 50,
+  "pilot_total": 8
+ },
+ "tagger": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "prompt_key": "335d3b7579e8de1f",
+  "prompt": "prompts/tagging_system.md"
+ },
+ "domain_sizes": {
+  "Business & Economics": 50,
+  "Engineering": 650,
+  "Health Sciences & Medicine": 1650,
+  "Humanities & Arts": 150,
+  "Life & Earth Sciences": 750,
+  "Physical & Theoretical Sciences": 350,
+  "Social Sciences": 150
+ },
+ "main_quota": {
+  "Business & Economics": 7,
+  "Engineering": 7,
+  "Health Sciences & Medicine": 7,
+  "Humanities & Arts": 7,
+  "Life & Earth Sciences": 7,
+  "Physical & Theoretical Sciences": 8,
+  "Social Sciences": 7
+ },
+ "pilot_quota": {
+  "Business & Economics": 1,
+  "Engineering": 1,
+  "Health Sciences & Medicine": 1,
+  "Humanities & Arts": 1,
+  "Life & Earth Sciences": 1,
+  "Physical & Theoretical Sciences": 2,
+  "Social Sciences": 1
+ },
+ "extra_main_domains": [
+  "Physical & Theoretical Sciences"
+ ],
+ "extra_pilot_domains": [
+  "Physical & Theoretical Sciences"
+ ],
+ "per_domain": {
+  "Business & Economics": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Engineering": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Health Sciences & Medicine": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Humanities & Arts": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Life & Earth Sciences": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Physical & Theoretical Sciences": {
+   "walked": 10,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  },
+  "Social Sciences": {
+   "walked": 8,
+   "main_shortfall": 0,
+   "pilot_shortfall": 0,
+   "rejected": []
+  }
+ },
+ "main": [
+  {
+   "id": "174539434700383363-s13",
+   "general_domain": "Business & Economics",
+   "position": 0,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539434801878400-s1",
+   "general_domain": "Business & Economics",
+   "position": 1,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435511671606-s4",
+   "general_domain": "Business & Economics",
+   "position": 2,
+   "n_checkable": 4
+  },
+  {
+   "id": "174539434801976958-s19",
+   "general_domain": "Business & Economics",
+   "position": 3,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539439054075464-s2",
+   "general_domain": "Business & Economics",
+   "position": 4,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539439054076532-s3",
+   "general_domain": "Business & Economics",
+   "position": 5,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539434801873399-s4",
+   "general_domain": "Business & Economics",
+   "position": 6,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539435714011534-s19",
+   "general_domain": "Engineering",
+   "position": 0,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435714015638-s11",
+   "general_domain": "Engineering",
+   "position": 1,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539435309849461-s6",
+   "general_domain": "Engineering",
+   "position": 2,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539435713711744-s29",
+   "general_domain": "Engineering",
+   "position": 3,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539435917475829-s1",
+   "general_domain": "Engineering",
+   "position": 4,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435613023285-s13",
+   "general_domain": "Engineering",
+   "position": 5,
+   "n_checkable": 7
+  },
+  {
+   "id": "17442129413340-s1",
+   "general_domain": "Engineering",
+   "position": 6,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437227885372-s12",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 0,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539438953077823-s16",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 1,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539436925663667-s0",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 2,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539436925473761-s3",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 3,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539437530236426-s12",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 4,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437429696398-s4",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 5,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539436925764050-s18",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 6,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539439055293508-s0",
+   "general_domain": "Humanities & Arts",
+   "position": 0,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437835049178-s16",
+   "general_domain": "Humanities & Arts",
+   "position": 1,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539437328484183-s7",
+   "general_domain": "Humanities & Arts",
+   "position": 2,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539437835008350-s9",
+   "general_domain": "Humanities & Arts",
+   "position": 3,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539437328482460-s7",
+   "general_domain": "Humanities & Arts",
+   "position": 4,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539438749876509-s6",
+   "general_domain": "Humanities & Arts",
+   "position": 5,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539439257982196-s7",
+   "general_domain": "Humanities & Arts",
+   "position": 6,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438039016344-s1",
+   "general_domain": "Life & Earth Sciences",
+   "position": 0,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438038821810-s2",
+   "general_domain": "Life & Earth Sciences",
+   "position": 1,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437937522129-s12",
+   "general_domain": "Life & Earth Sciences",
+   "position": 2,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438037955313-s17",
+   "general_domain": "Life & Earth Sciences",
+   "position": 3,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539438544149550-s7",
+   "general_domain": "Life & Earth Sciences",
+   "position": 4,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539438444028522-s0",
+   "general_domain": "Life & Earth Sciences",
+   "position": 5,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539437936819244-s6",
+   "general_domain": "Life & Earth Sciences",
+   "position": 6,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435106417754-s8",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 0,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438545085994-s21",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 1,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004612210-s6",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 2,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004473620-s8",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 3,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004074288-s11",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 4,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004078037-s18",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 5,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539435004478550-s5",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 6,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438648324912-s27",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 7,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438241475126-s2",
+   "general_domain": "Social Sciences",
+   "position": 0,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539439257608954-s15",
+   "general_domain": "Social Sciences",
+   "position": 1,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437936961865-s6",
+   "general_domain": "Social Sciences",
+   "position": 2,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438241477842-s7",
+   "general_domain": "Social Sciences",
+   "position": 3,
+   "n_checkable": 5
+  },
+  {
+   "id": "174539439157215723-s17",
+   "general_domain": "Social Sciences",
+   "position": 4,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539438241472027-s6",
+   "general_domain": "Social Sciences",
+   "position": 5,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539438241474035-s15",
+   "general_domain": "Social Sciences",
+   "position": 6,
+   "n_checkable": 8
+  }
+ ],
+ "pilot": [
+  {
+   "id": "174539434801874328-s2",
+   "general_domain": "Business & Economics",
+   "position": 7,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539435410793711-s15",
+   "general_domain": "Engineering",
+   "position": 7,
+   "n_checkable": 5
+  },
+  {
+   "id": "174539437126897136-s5",
+   "general_domain": "Health Sciences & Medicine",
+   "position": 7,
+   "n_checkable": 6
+  },
+  {
+   "id": "174539438852603948-s6",
+   "general_domain": "Humanities & Arts",
+   "position": 7,
+   "n_checkable": 7
+  },
+  {
+   "id": "174539437937529213-s7",
+   "general_domain": "Life & Earth Sciences",
+   "position": 7,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004619152-s1",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 8,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539435004076336-s1",
+   "general_domain": "Physical & Theoretical Sciences",
+   "position": 9,
+   "n_checkable": 8
+  },
+  {
+   "id": "174539439157209813-s5",
+   "general_domain": "Social Sciences",
+   "position": 7,
+   "n_checkable": 8
+  }
+ ]
+}
