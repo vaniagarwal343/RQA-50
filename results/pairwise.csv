@@ -1,0 +1,11 @@
+a,b,diff_mean,ci_low,ci_high,verdict
+exa,keenable,0.0201,-0.0511,0.0983,tie
+exa,linkup,0.12,0.0148,0.2269,exa higher
+exa,parallel,-0.01,-0.097,0.0805,tie
+exa,valyu,0.4733,0.3811,0.5663,exa higher
+keenable,linkup,0.0999,-0.0069,0.2074,tie
+keenable,parallel,-0.0301,-0.0951,0.0332,tie
+keenable,valyu,0.4532,0.3471,0.559,keenable higher
+linkup,parallel,-0.1299,-0.2271,-0.034,parallel higher
+linkup,valyu,0.3533,0.2445,0.4617,linkup higher
+parallel,valyu,0.4833,0.3934,0.5746,parallel higher

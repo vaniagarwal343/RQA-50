@@ -13,4 +13,5 @@ TODO(user): disclosure statement (facts in config/disclosure.json).
 - rqa50/: clients, processing, fetcher, judges, scoring
 - scripts/: draw_questions, run_search, process_run, judge_run, score_run, judge_agreement
 - results/: outputs of the main run
+- data/runs/main/: raw search responses of the main run (one file per question and API) and run_meta.json
 - AMENDMENTS.md: changes after the freeze

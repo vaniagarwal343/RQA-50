@@ -1,0 +1,4 @@
+judge,model,scope,documents,point_judgments,claimed_yes,quote_verified,quote_match
+claude,claude-opus-5-5,all,2770,20130,7443,7293,0.9798
+claude,claude-opus-5-5,sample,277,2000,783,770,0.9834
+codex,gpt-6.1-terra,sample,277,2000,594,578,0.9731

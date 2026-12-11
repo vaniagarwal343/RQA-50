@@ -1,0 +1,36 @@
+config,domain,n_questions,FOUND_mean
+exa,Business & Economics,7,0.7143
+exa,Engineering,7,0.7525
+exa,Health Sciences & Medicine,7,0.5927
+exa,Humanities & Arts,7,0.71
+exa,Life & Earth Sciences,7,0.6479
+exa,Physical & Theoretical Sciences,8,0.7701
+exa,Social Sciences,7,0.5983
+valyu,Business & Economics,7,0.2117
+valyu,Engineering,7,0.1327
+valyu,Health Sciences & Medicine,7,0.102
+valyu,Humanities & Arts,7,0.2985
+valyu,Life & Earth Sciences,7,0.1684
+valyu,Physical & Theoretical Sciences,8,0.2366
+valyu,Social Sciences,7,0.3316
+parallel,Business & Economics,7,0.8189
+parallel,Engineering,7,0.6607
+parallel,Health Sciences & Medicine,7,0.557
+parallel,Humanities & Arts,7,0.7908
+parallel,Life & Earth Sciences,7,0.6649
+parallel,Physical & Theoretical Sciences,8,0.692
+parallel,Social Sciences,7,0.684
+linkup,Business & Economics,7,0.5076
+linkup,Engineering,7,0.4974
+linkup,Health Sciences & Medicine,7,0.4915
+linkup,Humanities & Arts,7,0.6905
+linkup,Life & Earth Sciences,7,0.5102
+linkup,Physical & Theoretical Sciences,8,0.6763
+linkup,Social Sciences,7,0.5689
+keenable,Business & Economics,7,0.7474
+keenable,Engineering,7,0.6888
+keenable,Health Sciences & Medicine,7,0.5595
+keenable,Humanities & Arts,7,0.7134
+keenable,Life & Earth Sciences,7,0.5816
+keenable,Physical & Theoretical Sciences,8,0.7701
+keenable,Social Sciences,7,0.5815
