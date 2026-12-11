@@ -23,8 +23,8 @@ TRANSIENT = {408, 429, 500, 502, 503, 504}
 
 def identifiers(ids: dict[str, str]) -> list[str]:
     out = []
-    if ids.get("doi"):
-        out.append(f"doi:{ids['doi']}")
+    for d in ids.get("doi_candidates") or ([ids["doi"]] if ids.get("doi") else []):
+        out.append(f"doi:{d}")
     if ids.get("pmid"):
         out.append(f"pmid:{ids['pmid']}")
     if ids.get("pmcid"):

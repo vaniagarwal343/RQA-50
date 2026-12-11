@@ -17,3 +17,5 @@ __pycache__/
 .DS_Store
 *.egg-info/
 /data/checks/
+/data/spotcheck/
+/data/runs/

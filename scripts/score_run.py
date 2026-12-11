@@ -38,6 +38,15 @@ def reported_cost(api: str, resp) -> tuple[float | None, str]:
 
 
 DOCUMENTED = {"parallel": 0.005, "linkup": 0.005}
+_STUDY_SIDE = ("credit", "quota", "billing", "payment", "api key", "api_key", "unauthorized", "insufficient")
+
+
+def study_side(rec: dict) -> bool:
+    """A failure caused by the study's own account (protocol D27): fix and re-run, never score 0."""
+    if rec.get("status") in (401, 402):
+        return True
+    text = (rec.get("error") or "").lower()
+    return rec.get("status") in (400, 403, 429) and any(w in text for w in _STUDY_SIDE)
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -54,6 +63,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--first", type=int, default=None, help="only the first N questions in run order (STOP 3)")
     args = ap.parse_args()
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -61,11 +71,16 @@ def main() -> int:
     meta = json.loads((pipeline.RUNS / args.tag / "run_meta.json").read_text())
     qset = json.loads((CONFIG / "questions.json").read_text())[meta["set"]]
     domain = {x["id"]: x["general_domain"] for x in qset}
-    qids = [x["id"] for x in qset if x["id"] in set(meta["questions"])]
+    qids = [q for q in meta["questions"]][: args.first or None]
+    raw_all = list(pipeline.raw_records(args.tag))
+    ours = [r for r in raw_all if not r["ok"] and study_side(r)]
+    if ours:
+        sys.exit("unfixed failures on the study's side (key, credits, quota): re-run these first: "
+                 + ", ".join(f"{r['qid']}/{r['api']} ({r['error'][:60]})" for r in ours))
     tags = json.loads((CONFIG / "rubric_tags.json").read_text())
     n_items = {q: sum(t["checkable"] for t in tags[q]["tags"]) for q in qids}
     processed = pipeline.load_processed(args.tag)
-    raw = {(r["qid"], r["api"]): r for r in pipeline.raw_records(args.tag)}
+    raw = {(r["qid"], r["api"]): r for r in raw_all}
 
     jpath = pipeline.RUNS / args.tag / "judgments" / "claude.jsonl"
     judgments = [json.loads(l) for l in open(jpath)]

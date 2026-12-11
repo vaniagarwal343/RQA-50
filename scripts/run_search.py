@@ -40,6 +40,8 @@ def main() -> int:
     qids = [x["id"] for x in qs]
     if args.n:
         qids = sorted(random.Random(f"{seed}:subset:{args.tag}").sample(qids, args.n), key=qids.index)
+    if args.set == "main":
+        random.Random(f"{seed}:question-order:main").shuffle(qids)   # protocol D29: STOP 3's first 10 are a random mix
     text = {r["id"]: r["query"] for r in load_test()}
     apis, keys = clients.load_apis(), load_keys()
     out_dir = ROOT / "data" / "runs" / args.tag

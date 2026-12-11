@@ -89,30 +89,38 @@ def ids_from_url(url: str) -> dict[str, str]:
                 out["doi"] = _clean_doi(m.group(1))
                 return out
     # DOI embedded in the path (publisher sites: /doi/10..., /article/10..., /content/10...)
-    doi = _doi_from_path(path)
-    if doi:
-        a = arxiv_from_doi(doi)
-        out.update({"arxiv": a} if a else {"doi": doi})
+    cands = doi_candidates_from_path(path)
+    if cands:
+        a = arxiv_from_doi(cands[-1])
+        if a:
+            out["arxiv"] = a
+        else:
+            out["doi"] = cands[0]
+            if len(cands) > 1:
+                out["doi_candidates"] = cands
     return out
 
 
 _BIORXIV = re.compile(r"10\.1101/(?:\d{4}\.\d{2}\.\d{2}\.\d{6}|\d{6})", re.I)
 
 
-def _doi_from_path(path: str) -> str | None:
-    """A DOI embedded in a publisher path. Publisher URLs continue after the
-    DOI (/full, /137441/slug, ...), so only prefix/first-suffix-segment is kept;
+def doi_candidates_from_path(path: str) -> list[str]:
+    """DOI readings of a publisher path, longest first. Publisher URLs often
+    continue after the DOI (/137441/slug), while some DOIs themselves contain
+    slashes (10.1149/1945-7111/ab9929, 10.1155/2022/9047554), so every reading
+    is kept; OpenAlex decides which one is a real work (openalex.lookup).
     bioRxiv/medRxiv ids drop their version and view suffixes."""
     m = _DOI.search(path)
     if not m:
-        return None
+        return []
     raw = unquote(m.group(1))
     b = _BIORXIV.match(raw)
     if b:
-        return b.group(0).lower()
+        return [b.group(0).lower()]
+    raw = _clean_doi(raw).rstrip("/")
     prefix, _, suffix = raw.partition("/")
-    first = suffix.split("/")[0]
-    return _clean_doi(f"{prefix}/{first}") if first else None
+    segs = [x for x in suffix.split("/") if x]
+    return [f"{prefix}/{'/'.join(segs[:k])}" for k in range(len(segs), 0, -1)]
 
 
 _META = {

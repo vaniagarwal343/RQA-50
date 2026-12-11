@@ -57,12 +57,12 @@ def paper_key(pids: dict, work: dict | None) -> str | None:
         return f"openalex:{work['openalex_id']}"
     for k in ("doi", "arxiv", "pmid", "pmcid"):
         if pids.get(k):
-            return f"{k}:{pids[k]}"
+            return f"{k}:{pids[k]}"     # unresolved DOI: longest reading, so different papers never merge
     return None
 
 
 def _all_keys(pids: dict, work: dict | None) -> set[str]:
-    keys = {f"{k}:{v}" for k, v in pids.items() if v}
+    keys = {f"{k}:{v}" for k, v in pids.items() if v and k != "doi_candidates"}
     if work:
         keys.add(f"openalex:{work['openalex_id']}")
         keys |= {f"{k}:{work[k]}" for k in ("doi", "pmid", "pmcid") if work.get(k)}
@@ -102,6 +102,8 @@ def process_list(api: str, question: str, response, ctx: Context) -> dict:
             d["id_source"] = "meta" if pids else None
         d["ids"] = pids
         d["openalex"] = ctx.openalex(pids) if pids else None
+        if d["openalex"] and d["openalex"].get("doi") and "doi" in pids:
+            pids["doi"] = d["openalex"]["doi"]          # the DOI reading OpenAlex recognized
         d["is_paper"] = bool(pids)
         d["key"] = paper_key(pids, d["openalex"]) or f"url:{ids.normalize_url(d['url'])}"
         if d["key"] in seen:

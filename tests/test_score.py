@@ -45,3 +45,25 @@ def test_pairwise_verdicts():
     assert rows[("a", "b")]["verdict"] == "a higher"
     assert rows[("b", "c")]["verdict"] == "c higher"
     assert rows[("a", "c")]["verdict"] == "tie"
+
+
+def test_judge_settings_match_frozen_record():
+    import json
+    from rqa50 import claude_cli, codex_cli, judge
+    from rqa50.data import CONFIG
+    j = json.loads((CONFIG / "judges.json").read_text())
+    assert (claude_cli.MODEL, claude_cli.EFFORT) == (j["main"]["model"], j["main"]["effort"])
+    assert (codex_cli.MODEL, codex_cli.EFFORT) == (j["second"]["model"], j["second"]["effort"])
+    assert (judge.CHUNK_CHARS, judge.OVERLAP_CHARS) == (j["chunking"]["chunk_chars"], j["chunking"]["overlap_chars"])
+
+
+def test_study_side_failures_are_recognized():
+    import importlib.util
+    from rqa50.data import ROOT
+    spec = importlib.util.spec_from_file_location("score_run", ROOT / "scripts" / "score_run.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.study_side({"status": 401, "error": "HTTP 401: bad key"})
+    assert m.study_side({"status": 429, "error": "HTTP 429: monthly credits exhausted"})
+    assert not m.study_side({"status": 503, "error": "HTTP 503: service unavailable"})
+    assert not m.study_side({"status": 429, "error": "HTTP 429: too many requests"})
+    assert not m.study_side({"status": None, "error": "ReadTimeout"})

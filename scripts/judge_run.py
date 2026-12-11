@@ -27,11 +27,15 @@ def main() -> int:
     ap.add_argument("--judge", choices=["claude", "codex"], required=True)
     ap.add_argument("--sample", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--first", type=int, default=None, help="only the first N questions in run order (STOP 3)")
     args = ap.parse_args()
     seed = json.loads((CONFIG / "seed.json").read_text())["seed"]
     tags = json.loads((CONFIG / "rubric_tags.json").read_text())
     question = {r["id"]: r["query"] for r in load_test()}
     units = pipeline.judgment_units(pipeline.load_processed(args.tag))
+    if args.first:
+        order = json.loads((pipeline.RUNS / args.tag / "run_meta.json").read_text())["questions"][:args.first]
+        units = {q: v for q, v in units.items() if q in set(order)}
     flat = [(qid, u) for qid in sorted(units) for u in sorted(units[qid], key=lambda u: (u["kind"], u["key"]))]
     if args.sample < 1.0:
         k = round(len(flat) * args.sample)

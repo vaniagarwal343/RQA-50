@@ -16,7 +16,6 @@ from rqa50 import ids
     ("https://doi.org/10.48550/arXiv.2411.14199", {"arxiv": "2411.14199"}),
     # DOIs
     ("https://doi.org/10.1162/tacl.a.732", {"doi": "10.1162/tacl.a.732"}),
-    ("https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.732/137441/RESEARCHQA-Evaluating", {"doi": "10.1162/tacl.a.732"}),
     ("https://link.springer.com/article/10.1007/s00011-023-01722-2", {"doi": "10.1007/s00011-023-01722-2"}),
     ("https://onlinelibrary.wiley.com/doi/10.1002/aur.70360", {"doi": "10.1002/aur.70360"}),
     ("https://onlinelibrary.wiley.com/doi/full/10.1002/aur.70360", {"doi": "10.1002/aur.70360"}),
@@ -41,6 +40,18 @@ from rqa50 import ids
 ])
 def test_ids_from_url(url, expected):
     assert ids.ids_from_url(url) == expected
+
+
+def test_ids_from_url_multi_segment_dois():
+    r = ids.ids_from_url("https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.732/137441/RESEARCHQA-Evaluating")
+    assert r["doi_candidates"] == ["10.1162/tacl.a.732/137441/researchqa-evaluating", "10.1162/tacl.a.732/137441",
+                                   "10.1162/tacl.a.732"]
+    r = ids.ids_from_url("https://iopscience.iop.org/article/10.1149/1945-7111/ab9929")
+    assert r["doi"] == "10.1149/1945-7111/ab9929" and r["doi_candidates"][-1] == "10.1149/1945-7111"
+    r = ids.ids_from_url("https://onlinelibrary.wiley.com/doi/10.1155/2022/9047554")
+    assert r["doi_candidates"] == ["10.1155/2022/9047554", "10.1155/2022"]
+    r = ids.ids_from_url("https://onlinelibrary.wiley.com/doi/full/10.1155/2022/9047554")   # 'full' before the DOI
+    assert r["doi"] == "10.1155/2022/9047554"
 
 
 def test_ids_from_meta():
