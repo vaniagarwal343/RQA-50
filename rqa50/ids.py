@@ -18,7 +18,7 @@ _ARXIV_HOSTS = ("arxiv.org", "export.arxiv.org", "alphaxiv.org", "arxiv.gg", "ar
 _ARXIV_PATH = re.compile(rf"^/(?:abs|pdf|html|format|overview)/(?:{_ARXIV_NEW}|{_ARXIV_OLD})(?:\.pdf)?/?$", re.I)
 _DATACITE_ARXIV = re.compile(rf"^10\.48550/arxiv\.(?:{_ARXIV_NEW}|{_ARXIV_OLD})$", re.I)
 _DOI = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>#?]+)", re.I)
-_PMC = re.compile(r"\b(PMC\d{4,9})\b", re.I)
+_PMC = re.compile(r"\b(PMC\d{1,9})\b", re.I)
 # DOI tails that are page furniture rather than part of the DOI
 _DOI_TAIL = re.compile(r"(/(?:full|abstract|pdf|epdf|html|fulltext|meta|figures|references|suppl|citedby|"
                        r"pdfdirect|reader|summary|full-text|full\.pdf|abs))+$", re.I)

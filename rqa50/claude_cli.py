@@ -49,6 +49,7 @@ class ClaudeResult:
     latency_s: float
     claude_code_version: str | None
     init_check: dict = field(default_factory=dict)
+    rate_limit: dict | None = None
 
 
 def _judge_env() -> dict:
@@ -91,7 +92,7 @@ STRUCTURED_TOOL = "StructuredOutput"
 def parse_stream(stdout: str, model: str, structured: bool = False) -> tuple[dict, list[dict], dict]:
     """Return (init, assistant_messages, result) and enforce isolation."""
     allowed = [STRUCTURED_TOOL] if structured else []
-    init, result, assistants = None, None, []
+    init, result, assistants, rate = None, None, [], None
     for line in stdout.splitlines():
         line = line.strip()
         if not line:
@@ -107,6 +108,8 @@ def parse_stream(stdout: str, model: str, structured: bool = False) -> tuple[dic
             assistants.append(ev)
         elif t == "result":
             result = ev
+        elif t == "rate_limit_event":
+            rate = ev.get("rate_limit_info")
     if init is None:
         raise JudgeCallError("no init event in CLI output")
     if init.get("tools") != allowed:
@@ -128,6 +131,8 @@ def parse_stream(stdout: str, model: str, structured: bool = False) -> tuple[dic
     stu = usage.get("server_tool_use") or {}
     if (stu.get("web_search_requests") or 0) or (stu.get("web_fetch_requests") or 0):
         raise JudgeIsolationError(f"judge used server tools: {stu}")
+    if rate is not None:
+        result = dict(result, _rate_limit=rate)
     return init, assistants, result
 
 
@@ -165,6 +170,7 @@ def call(system: str, prompt: str, schema: dict | None = None, *, model: str = M
                 claude_code_version=init.get("claude_code_version"),
                 init_check={"tools": init.get("tools"), "mcp_servers": init.get("mcp_servers"),
                             "apiKeySource": init.get("apiKeySource"), "model": init.get("model")},
+                rate_limit=result.get("_rate_limit"),
             )
         except JudgeIsolationError:
             raise
